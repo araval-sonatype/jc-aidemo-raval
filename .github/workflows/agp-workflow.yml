@@ -78,6 +78,7 @@ jobs:
         uses: sonatype/agp-action/gate@v1
         with:
           guide-url: ${{ vars.AGP_API_URL }}
+          audience: ${{ vars.AGP_AUDIENCE }}
 
   agp:
     needs: gate
@@ -94,6 +95,7 @@ jobs:
         uses: sonatype/agp-action/gate@v1
         with:
           guide-url: ${{ vars.AGP_API_URL }}
+          audience: ${{ vars.AGP_AUDIENCE }}
 
       - name: Run AGP
         uses: sonatype/agp-action@v1
@@ -101,6 +103,7 @@ jobs:
           # Forward the dispatch inputs so a backend-triggered run targets the right mode.
           # A full/scheduled run sends mode=full; security-fix sends mode=security
           # with a vulnerabilities payload; heal sends mode=heal with repo_id.
+          audience: ${{ vars.AGP_AUDIENCE }}
           mode: ${{ inputs.mode || 'full' }}
           repo_id: ${{ inputs.repo_id || '' }}
           vulnerabilities: ${{ inputs.vulnerabilities }}
